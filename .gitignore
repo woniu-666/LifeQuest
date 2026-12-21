@@ -1,0 +1,21 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# Trae 临时文件
+.screenshots/
+.trae-html-share-packages/
+
+# Flutter / Dart 构建产物
+lifequest_app/.dart_tool/
+lifequest_app/build/
+lifequest_app/.flutter-plugins-dependencies
+**/.gradle/
+**/ephemeral/
+**/Pods/
+**/.symlinks/
+lifequest_app/ios/Flutter/Generated.xcconfig
+lifequest_app/ios/Flutter/flutter_export_environment.sh
