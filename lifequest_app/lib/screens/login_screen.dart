@@ -233,8 +233,12 @@ class _LoginScreenState extends State<LoginScreen>
                     hint: '3-16 位，中文 / 字母 / 数字',
                     icon: 'user',
                     textInputAction: TextInputAction.next,
-                    validator: (value) =>
-                        context.read<AuthStore>().validateName(value ?? ''),
+                    validator: (value) {
+                      final error = context.read<AuthStore>().validateName(
+                        value ?? '',
+                      );
+                      return error == null ? null : L10n.instance.t(error);
+                    },
                   ),
                   const SizedBox(height: 12),
                   _AuthField(
@@ -247,8 +251,12 @@ class _LoginScreenState extends State<LoginScreen>
                         ? TextInputAction.next
                         : TextInputAction.done,
                     onSubmitted: _register ? null : (_) => _submit(),
-                    validator: (value) =>
-                        context.read<AuthStore>().validatePassword(value ?? ''),
+                    validator: (value) {
+                      final error = context.read<AuthStore>().validatePassword(
+                        value ?? '',
+                      );
+                      return error == null ? null : L10n.instance.t(error);
+                    },
                     suffix: GestureDetector(
                       onTap: () => setState(() => _obscure = !_obscure),
                       child: Padding(
@@ -273,8 +281,9 @@ class _LoginScreenState extends State<LoginScreen>
                       obscure: _obscure,
                       textInputAction: TextInputAction.done,
                       onSubmitted: (_) => _submit(),
-                      validator: (value) =>
-                          value == _password.text ? null : '两次输入的密码不一样',
+                      validator: (value) => value == _password.text
+                          ? null
+                          : L10n.instance.t('两次输入的密码不一样'),
                     ),
                   ],
                 ],
