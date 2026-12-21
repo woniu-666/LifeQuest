@@ -151,8 +151,8 @@ class _LoginScreenState extends State<LoginScreen>
                         '人生副本',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontFamily: 'HandTitle',
-                          fontSize: 35,
+                          fontFamily: 'CartoonTitle',
+                          fontSize: 33,
                           fontWeight: FontWeight.w400,
                           color: AppColors.ink,
                           letterSpacing: 2.5,

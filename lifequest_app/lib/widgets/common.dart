@@ -575,7 +575,7 @@ class _TopBar extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  fontFamily: 'HandTitle',
+                  fontFamily: 'CartoonTitle',
                   fontSize: 19,
                   fontWeight: FontWeight.w400,
                   letterSpacing: 1,

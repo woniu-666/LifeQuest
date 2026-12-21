@@ -5,11 +5,11 @@ import '../l10n/app_language.dart';
 import '../l10n/ui_text.dart';
 import '../theme.dart';
 
-/// 页面大标题：中文用毛笔手写体，后面跟一个花体英文做装饰。
+/// 页面大标题：中文用圆润的卡通手写体，后面跟一个花体英文做装饰。
 ///
 /// 英文只是装饰，所以不参与翻译；英文界面本身已经是英文，就不再重复。
 class ArtTitle extends StatelessWidget {
-  const ArtTitle(this.title, {super.key, this.english, this.size = 45});
+  const ArtTitle(this.title, {super.key, this.english, this.size = 42});
 
   final String title;
   final String? english;
@@ -38,7 +38,7 @@ class ArtTitle extends StatelessWidget {
                   fontFamily: 'ScriptTitle',
                   fontSize: size * .64,
                   fontWeight: FontWeight.w400,
-                  color: const Color(0xFFB29C6C),
+                  color: const Color(0xFFD0955A),
                   height: 1,
                   letterSpacing: .3,
                 ),

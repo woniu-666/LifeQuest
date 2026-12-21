@@ -71,9 +71,9 @@ flutter:
     - assets/i18n/
 
   fonts:
-    - family: HandTitle
+    - family: CartoonTitle
       fonts:
-        - asset: assets/fonts/HandTitle.ttf
+        - asset: assets/fonts/CartoonTitle.ttf
     - family: ScriptTitle
       fonts:
         - asset: assets/fonts/ScriptTitle.ttf
