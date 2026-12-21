@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../l10n/ui_text.dart';
+import '../l10n/app_l10n.dart';
 
 import '../app_scope.dart';
 import '../data/models.dart';
@@ -494,8 +497,8 @@ class _AchievementSheetState extends State<_AchievementSheet> {
             child: TextField(
               controller: _title,
               style: const TextStyle(fontSize: 14, color: AppColors.ink),
-              decoration: const InputDecoration.collapsed(
-                hintText: '比如：第一次一个人旅行',
+              decoration: InputDecoration.collapsed(
+                hintText: L10n.instance.t('比如：第一次一个人旅行'),
                 hintStyle: TextStyle(fontSize: 13, color: AppColors.muted),
               ),
             ),
@@ -586,8 +589,8 @@ class _AchievementSheetState extends State<_AchievementSheet> {
                 height: 1.6,
                 color: AppColors.ink,
               ),
-              decoration: const InputDecoration.collapsed(
-                hintText: '想补一句当时的心情吗？',
+              decoration: InputDecoration.collapsed(
+                hintText: L10n.instance.t('想补一句当时的心情吗？'),
                 hintStyle: TextStyle(fontSize: 13, color: AppColors.muted),
               ),
             ),

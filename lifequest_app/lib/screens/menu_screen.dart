@@ -1,6 +1,9 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../l10n/ui_text.dart';
+import '../l10n/app_l10n.dart';
 
 import '../app_scope.dart';
 import '../data/models.dart';
@@ -41,13 +44,17 @@ class _MenuScreenState extends State<MenuScreen> {
   Widget build(BuildContext context) {
     final store = AppScope.of(context);
     final query = _query.trim();
+    final lower = query.toLowerCase();
+    bool hits(String value) =>
+        value.contains(query) ||
+        L10n.instance.t(value).toLowerCase().contains(lower);
     final dishes = store.dishes.where((dish) {
       final inCategory = _category == '全部' || dish.category == _category;
       final inQuery =
           query.isEmpty ||
-          dish.name.contains(query) ||
-          dish.store.contains(query) ||
-          dish.taste.contains(query);
+          hits(dish.name) ||
+          hits(dish.store) ||
+          hits(dish.taste);
       return inCategory && inQuery;
     }).toList();
 
@@ -188,8 +195,8 @@ class _SearchRow extends StatelessWidget {
                       fontSize: 11.5,
                       color: AppColors.ink,
                     ),
-                    decoration: const InputDecoration.collapsed(
-                      hintText: '搜索菜名',
+                    decoration: InputDecoration.collapsed(
+                      hintText: L10n.instance.t('搜索菜名'),
                       hintStyle: TextStyle(
                         color: AppColors.muted,
                         fontSize: 11.5,

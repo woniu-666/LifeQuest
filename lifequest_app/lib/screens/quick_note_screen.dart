@@ -1,6 +1,8 @@
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../l10n/ui_text.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
@@ -185,7 +187,7 @@ class _QuickNoteScreenState extends State<QuickNoteScreen> {
                         ),
                         child: Center(
                           child: Text(
-                            '模板${['一', '二', '三', '四'][i]}',
+                            '模板${i + 1}',
                             style: TextStyle(
                               fontSize: 12.5,
                               color: template == i

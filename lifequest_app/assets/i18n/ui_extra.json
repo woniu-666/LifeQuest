@@ -1,0 +1,10 @@
+{
+  "语言": ["Language", "ภาษา", "زبان"],
+  "中文": ["Chinese", "ภาษาจีน", "چینی"],
+  "人生副本": ["LifeQuest", "LifeQuest", "LifeQuest"],
+  "LifeQuest · 人生副本": ["LifeQuest", "LifeQuest", "LifeQuest"],
+  "关于人生副本": ["About LifeQuest", "เกี่ยวกับ LifeQuest", "درباره LifeQuest"],
+  "我的": ["Me", "ของฉัน", "من"],
+  "正在打开你的副本…": ["Opening your LifeQuest…", "กำลังเปิด LifeQuest ของคุณ…", "LifeQuest تو باز می‌شود…"],
+  "人生是自由书写的专属副本。\n不打卡，不催促，只把喜欢的生活留下来。": ["Life is your own quest, written freely.\nNo check-ins, no rush — just keep the life you love.", "ชีวิตคือเควสต์ของคุณเองที่เขียนได้อย่างอิสระ\nไม่ต้องเช็กอิน ไม่มีใครเร่ง เก็บไว้แค่ชีวิตที่คุณชอบ", "زندگی، نسخهٔ اختصاصی خودت است که آزادانه می‌نویسی.\nبدون ثبت روزانه، بدون عجله؛ فقط زندگی‌ای را که دوست داری نگه دار."]
+}

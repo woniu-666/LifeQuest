@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../l10n/ui_text.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../app_scope.dart';

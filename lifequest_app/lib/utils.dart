@@ -1,4 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import 'l10n/app_l10n.dart';
+import 'l10n/app_language.dart';
+import 'l10n/ui_text.dart';
 
 import 'theme.dart';
 
@@ -12,8 +16,19 @@ String fmtDateCn(DateTime date) =>
 
 String fmtMonthDay(DateTime date) => '${date.month}.${date.day}';
 
-String weekdayCn(int weekday) =>
-    const ['一', '二', '三', '四', '五', '六', '日'][(weekday - 1) % 7];
+String weekdayCn(int weekday) {
+  final index = (weekday - 1) % 7;
+  switch (L10n.instance.language) {
+    case AppLanguage.zh:
+      return const ['一', '二', '三', '四', '五', '六', '日'][index];
+    case AppLanguage.en:
+      return const ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][index];
+    case AppLanguage.th:
+      return const ['จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.', 'อา.'][index];
+    case AppLanguage.fa:
+      return const ['د', 'س', 'چ', 'پ', 'ج', 'ش', 'ی'][index];
+  }
+}
 
 bool sameDay(DateTime a, DateTime b) =>
     a.year == b.year && a.month == b.month && a.day == b.day;
@@ -99,7 +114,7 @@ void showToast(
         action: action == null || onAction == null
             ? null
             : SnackBarAction(
-                label: action,
+                label: L10n.instance.t(action),
                 textColor: AppColors.paper,
                 onPressed: onAction,
               ),

@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../l10n/ui_text.dart';
+import '../l10n/app_l10n.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../app_scope.dart';
@@ -91,6 +94,8 @@ class _LifeNodesScreenState extends State<LifeNodesScreen> {
                         child: Center(
                           child: Text(
                             ['日历', '成就墙', '纪念日'][i],
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 12.5,
                               fontWeight: _section == i
@@ -1197,7 +1202,9 @@ class _EventEditorSheetState extends State<_EventEditorSheet> {
               controller: _title,
               autofocus: true,
               style: const TextStyle(fontSize: 13),
-              decoration: const InputDecoration(hintText: '今天发生了什么？'),
+              decoration: InputDecoration(
+                hintText: L10n.instance.t('今天发生了什么？'),
+              ),
             ),
           ),
           const SizedBox(height: 16),

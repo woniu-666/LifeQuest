@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../l10n/ui_text.dart';
+import '../l10n/app_l10n.dart';
 
 import '../app_scope.dart';
 import '../data/app_store.dart';
@@ -1168,8 +1171,8 @@ class _EntrySheetState extends State<_EntrySheet> {
           TextField(
             controller: _note,
             style: const TextStyle(fontSize: 11.5, color: AppColors.ink),
-            decoration: const InputDecoration.collapsed(
-              hintText: '备注（选填）：买了什么',
+            decoration: InputDecoration.collapsed(
+              hintText: L10n.instance.t('备注（选填）：买了什么'),
               hintStyle: TextStyle(fontSize: 11.5, color: AppColors.muted),
             ),
           ),

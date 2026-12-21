@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../l10n/ui_text.dart';
+import '../l10n/app_l10n.dart';
 
 import '../app_scope.dart';
 import '../data/models.dart';
@@ -85,13 +88,17 @@ class _MoviesScreenState extends State<MoviesScreen> {
   Widget build(BuildContext context) {
     final store = AppScope.of(context);
     final query = _query.trim();
+    final lower = query.toLowerCase();
+    bool hits(String value) =>
+        value.contains(query) ||
+        L10n.instance.t(value).toLowerCase().contains(lower);
     final movies = store.movies.where((movie) {
       final inStatus = _status == '全部' || _statusOf(movie.status) == _status;
       final inQuery =
           query.isEmpty ||
-          movie.title.contains(query) ||
-          movie.kind.contains(query) ||
-          movie.note.contains(query);
+          hits(movie.title) ||
+          hits(movie.kind) ||
+          hits(movie.note);
       return inStatus && inQuery;
     }).toList();
 
@@ -146,8 +153,8 @@ class _MoviesScreenState extends State<MoviesScreen> {
                             fontSize: 12.5,
                             color: AppColors.ink,
                           ),
-                          decoration: const InputDecoration.collapsed(
-                            hintText: '搜索片名、类型或备注',
+                          decoration: InputDecoration.collapsed(
+                            hintText: L10n.instance.t('搜索片名、类型或备注'),
                             hintStyle: TextStyle(
                               color: AppColors.muted,
                               fontSize: 12.5,
@@ -917,7 +924,7 @@ class _SheetField extends StatelessWidget {
               height: 1.5,
             ),
             decoration: InputDecoration.collapsed(
-              hintText: hint,
+              hintText: L10n.instance.t(hint),
               hintStyle: const TextStyle(fontSize: 12, color: AppColors.muted),
             ),
           ),

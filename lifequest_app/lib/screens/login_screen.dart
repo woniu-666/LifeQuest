@@ -1,6 +1,9 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../l10n/ui_text.dart';
+import '../l10n/app_l10n.dart';
 import 'package:provider/provider.dart';
 
 import '../data/auth_store.dart';
@@ -417,8 +420,8 @@ class _AuthField extends StatelessWidget {
       style: const TextStyle(fontSize: 14, color: AppColors.ink, height: 1.5),
       cursorColor: AppColors.ink,
       decoration: InputDecoration(
-        labelText: label,
-        hintText: hint,
+        labelText: L10n.instance.t(label),
+        hintText: L10n.instance.t(hint),
         prefixIcon: Padding(
           padding: const EdgeInsets.only(left: 12, right: 8),
           child: HandIcon(icon, size: 17, color: AppColors.gray),

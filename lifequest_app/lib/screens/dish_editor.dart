@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../l10n/ui_text.dart';
+import '../l10n/app_l10n.dart';
 
 import '../app_scope.dart';
 import '../data/models.dart';
@@ -109,7 +112,9 @@ class _DishEditorSheetState extends State<_DishEditorSheet> {
                 fontWeight: FontWeight.w600,
                 color: AppColors.ink,
               ),
-              decoration: const InputDecoration.collapsed(hintText: '比如 红烧鱼'),
+              decoration: InputDecoration.collapsed(
+                hintText: L10n.instance.t('比如 红烧鱼'),
+              ),
             ),
           ),
           const SizedBox(height: 14),
@@ -182,8 +187,8 @@ class _DishEditorSheetState extends State<_DishEditorSheet> {
             child: TextField(
               controller: _store,
               style: const TextStyle(fontSize: 12.5, color: AppColors.ink),
-              decoration: const InputDecoration.collapsed(
-                hintText: '家里 / 巷口小馆',
+              decoration: InputDecoration.collapsed(
+                hintText: L10n.instance.t('家里 / 巷口小馆'),
               ),
             ),
           ),
@@ -193,8 +198,8 @@ class _DishEditorSheetState extends State<_DishEditorSheet> {
             child: TextField(
               controller: _taste,
               style: const TextStyle(fontSize: 12.5, color: AppColors.ink),
-              decoration: const InputDecoration.collapsed(
-                hintText: '微辣 · 少油 · 多葱',
+              decoration: InputDecoration.collapsed(
+                hintText: L10n.instance.t('微辣 · 少油 · 多葱'),
               ),
             ),
           ),
@@ -209,8 +214,8 @@ class _DishEditorSheetState extends State<_DishEditorSheet> {
                 color: AppColors.ink,
                 height: 1.6,
               ),
-              decoration: const InputDecoration.collapsed(
-                hintText: '写一句关于这道菜的小事',
+              decoration: InputDecoration.collapsed(
+                hintText: L10n.instance.t('写一句关于这道菜的小事'),
               ),
             ),
           ),

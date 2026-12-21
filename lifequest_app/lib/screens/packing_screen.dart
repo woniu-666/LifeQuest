@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../l10n/ui_text.dart';
+import '../l10n/app_l10n.dart';
 
 import '../app_scope.dart';
 import '../data/app_store.dart';
@@ -206,7 +209,7 @@ class _PackingScreenState extends State<PackingScreen> {
           controller: controller,
           autofocus: true,
           style: const TextStyle(fontSize: 13),
-          decoration: const InputDecoration(hintText: '比如 随身包'),
+          decoration: InputDecoration(hintText: L10n.instance.t('比如 随身包')),
         ),
         actionsPadding: const EdgeInsets.fromLTRB(18, 0, 18, 14),
         actions: [
@@ -509,7 +512,9 @@ class _AddItemSheetState extends State<_AddItemSheet> {
               controller: _name,
               autofocus: true,
               style: const TextStyle(fontSize: 13),
-              decoration: const InputDecoration(hintText: '物品名称，比如 充电宝'),
+              decoration: InputDecoration(
+                hintText: L10n.instance.t('物品名称，比如 充电宝'),
+              ),
             ),
           ),
           const SizedBox(height: 20),

@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../l10n/ui_text.dart';
+import '../l10n/app_l10n.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../theme.dart';
@@ -843,7 +846,7 @@ class SimpleField extends StatelessWidget {
       textAlign: textAlign,
       style: const TextStyle(fontSize: 12.5, color: AppColors.ink, height: 1.6),
       decoration: InputDecoration(
-        hintText: hint,
+        hintText: L10n.instance.t(hint),
         isDense: true,
         border: InputBorder.none,
         hintStyle: const TextStyle(color: AppColors.muted, fontSize: 12),

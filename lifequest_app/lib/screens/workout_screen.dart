@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../l10n/ui_text.dart';
+import '../l10n/app_l10n.dart';
 
 import '../app_scope.dart';
 import '../data/app_store.dart';
@@ -237,7 +240,7 @@ class _WeekCard extends StatelessWidget {
               for (var i = 0; i < 7; i++) ...[
                 Expanded(
                   child: _WeekDay(
-                    label: const ['一', '二', '三', '四', '五', '六', '日'][i],
+                    label: weekdayCn(i + 1),
                     active: logs.any(
                       (log) => sameDay(log.date, monday.add(Duration(days: i))),
                     ),
@@ -717,8 +720,8 @@ class _WorkoutSheetState extends State<_WorkoutSheet> {
               color: AppColors.ink,
               height: 1.6,
             ),
-            decoration: const InputDecoration.collapsed(
-              hintText: '想写一句就写，比如「风很舒服」',
+            decoration: InputDecoration.collapsed(
+              hintText: L10n.instance.t('想写一句就写，比如「风很舒服」'),
               hintStyle: TextStyle(fontSize: 11.5, color: AppColors.muted),
             ),
           ),

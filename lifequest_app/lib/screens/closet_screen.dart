@@ -1,6 +1,9 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../l10n/ui_text.dart';
+import '../l10n/app_l10n.dart';
 
 import '../app_scope.dart';
 import '../data/app_store.dart';
@@ -348,8 +351,8 @@ class _MeasureSheetState extends State<_MeasureSheet> {
                         fontSize: 12,
                         color: AppColors.ink,
                       ),
-                      decoration: const InputDecoration.collapsed(
-                        hintText: '未填写',
+                      decoration: InputDecoration.collapsed(
+                        hintText: L10n.instance.t('未填写'),
                       ),
                     ),
                   ),
@@ -949,7 +952,7 @@ class _Field extends StatelessWidget {
               height: 1.5,
             ),
             decoration: InputDecoration.collapsed(
-              hintText: hint,
+              hintText: L10n.instance.t(hint),
               hintStyle: const TextStyle(fontSize: 12, color: AppColors.muted),
             ),
           ),

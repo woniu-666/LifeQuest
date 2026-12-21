@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../l10n/ui_text.dart';
+import '../l10n/app_l10n.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../app_scope.dart';
@@ -435,8 +438,8 @@ class _PetFormScreenState extends State<PetFormScreen> {
                             fontSize: 13.5,
                             color: AppColors.ink,
                           ),
-                          decoration: const InputDecoration.collapsed(
-                            hintText: '未命名',
+                          decoration: InputDecoration.collapsed(
+                            hintText: L10n.instance.t('未命名'),
                             hintStyle: TextStyle(
                               fontSize: 13,
                               color: AppColors.muted,
@@ -526,8 +529,8 @@ class _PetFormScreenState extends State<PetFormScreen> {
                             fontSize: 13.5,
                             color: AppColors.ink,
                           ),
-                          decoration: const InputDecoration.collapsed(
-                            hintText: '未设置',
+                          decoration: InputDecoration.collapsed(
+                            hintText: L10n.instance.t('未设置'),
                             hintStyle: TextStyle(
                               fontSize: 13,
                               color: AppColors.muted,
@@ -564,8 +567,8 @@ class _PetFormScreenState extends State<PetFormScreen> {
                                 color: AppColors.ink,
                                 height: 1.6,
                               ),
-                              decoration: const InputDecoration.collapsed(
-                                hintText: '喜欢被摸哪里、洗澡会不会躲起来……',
+                              decoration: InputDecoration.collapsed(
+                                hintText: L10n.instance.t('喜欢被摸哪里、洗澡会不会躲起来……'),
                               ),
                             ),
                           ],
@@ -721,7 +724,7 @@ class _IntervalRow extends StatelessWidget {
               keyboardType: TextInputType.number,
               style: const TextStyle(fontSize: 12.5, color: AppColors.ink),
               decoration: InputDecoration(
-                hintText: hint,
+                hintText: L10n.instance.t(hint),
                 hintStyle: const TextStyle(
                   fontSize: 12.5,
                   color: AppColors.muted,
@@ -866,8 +869,8 @@ class PetProfileScreen extends StatelessWidget {
           autofocus: true,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           style: const TextStyle(fontSize: 14),
-          decoration: const InputDecoration(
-            hintText: '今天多少 kg',
+          decoration: InputDecoration(
+            hintText: L10n.instance.t('今天多少 kg'),
             suffixText: 'kg',
           ),
         ),

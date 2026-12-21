@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../l10n/ui_text.dart';
+import '../l10n/app_l10n.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
@@ -6,6 +9,8 @@ import 'package:provider/provider.dart';
 import '../app_scope.dart';
 import '../data/app_store.dart';
 import '../data/auth_store.dart';
+import '../l10n/app_language.dart';
+import '../l10n/locale_store.dart';
 import '../routes.dart';
 import '../services/data_exporter.dart';
 import '../theme.dart';
@@ -129,7 +134,7 @@ class MeScreen extends StatelessWidget {
           controller: controller,
           autofocus: true,
           style: const TextStyle(fontSize: 14),
-          decoration: const InputDecoration(hintText: '写一个喜欢的名字'),
+          decoration: InputDecoration(hintText: L10n.instance.t('写一个喜欢的名字')),
         ),
         actionsPadding: const EdgeInsets.fromLTRB(18, 0, 18, 14),
         actions: [
@@ -540,6 +545,20 @@ class SettingsPage extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 6, 20, 30),
         children: [
+          const SectionLabel('语言'),
+          const SizedBox(height: 8),
+          PaperCard(
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            child: Column(
+              children: [
+                for (var i = 0; i < AppLanguage.values.length; i++) ...[
+                  _LanguageRow(language: AppLanguage.values[i]),
+                  if (i != AppLanguage.values.length - 1) const Hairline(),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
           const SectionLabel('账号'),
           const SizedBox(height: 8),
           PaperCard(
@@ -738,6 +757,43 @@ class _SwitchRow extends StatelessWidget {
           ),
           Switch(value: value, onChanged: onChanged),
         ],
+      ),
+    );
+  }
+}
+
+class _LanguageRow extends StatelessWidget {
+  const _LanguageRow({required this.language});
+
+  final AppLanguage language;
+
+  @override
+  Widget build(BuildContext context) {
+    final selected = LocaleStore.instance.language == language;
+    return Pressable(
+      onTap: () => LocaleStore.instance.setLanguage(language),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 13),
+        child: Row(
+          children: [
+            Text(
+              language.label,
+              translate: false,
+              style: TextStyle(
+                fontSize: 13.5,
+                color: AppColors.ink,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+              ),
+            ),
+            if (language != AppLanguage.en) ...[
+              const SizedBox(width: 8),
+              Text(language.englishLabel, style: AppText.tiny),
+            ],
+            const Spacer(),
+            if (selected)
+              const HandIcon('check', size: 16, color: AppColors.ink),
+          ],
+        ),
       ),
     );
   }

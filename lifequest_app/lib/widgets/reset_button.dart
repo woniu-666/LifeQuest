@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../l10n/app_l10n.dart';
+import '../l10n/ui_text.dart';
 
 import '../theme.dart';
 import 'common.dart';
@@ -25,7 +28,7 @@ class ResetButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: '$module 一键重置',
+      label: L10n.instance.t('$module 一键重置'),
       child: SoftIconButton(
         icon: 'refresh',
         size: 15,

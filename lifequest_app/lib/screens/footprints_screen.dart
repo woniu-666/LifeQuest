@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../l10n/ui_text.dart';
+import '../l10n/app_l10n.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:latlong2/latlong.dart';
@@ -381,7 +384,7 @@ class _MapButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Semantics(
-        label: label,
+        label: L10n.instance.t(label),
         button: true,
         child: Container(
           height: 27,
@@ -684,7 +687,7 @@ class _MemoryField extends StatelessWidget {
         controller: controller,
         maxLines: maxLines,
         style: style,
-        decoration: InputDecoration.collapsed(hintText: hint),
+        decoration: InputDecoration.collapsed(hintText: L10n.instance.t(hint)),
       ),
     );
   }

@@ -1,4 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+import 'package:lifequest/l10n/app_l10n.dart';
+import 'package:lifequest/l10n/app_language.dart';
+import 'package:lifequest/l10n/locale_store.dart';
+import 'package:lifequest/l10n/ui_text.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lifequest/data/app_store.dart';
 import 'package:lifequest/data/auth_store.dart';
@@ -15,6 +19,16 @@ import 'package:lifequest/widgets/common.dart';
 import 'package:lifequest/widgets/reset_button.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+Finder findText(String text) => find.byWidgetPredicate(
+  (widget) =>
+      widget is Text &&
+      (widget.data == text ||
+          (widget.translate
+                  ? L10n.instance.t(widget.data ?? '')
+                  : widget.data ?? '') ==
+              text),
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -118,14 +132,14 @@ void main() {
     await tester.pumpWidget(LifeQuestApp(auth: auth));
     await tester.pump(const Duration(milliseconds: 900));
 
-    expect(find.text('人生副本'), findsOneWidget);
+    expect(findText('人生副本'), findsOneWidget);
     final fields = find.byType(TextFormField);
     expect(fields, findsNWidgets(3));
 
     await tester.enterText(fields.at(0), '测试小岛');
     await tester.enterText(fields.at(1), 'secret123');
     await tester.enterText(fields.at(2), 'secret123');
-    final submit = find.text('创建本地账号');
+    final submit = findText('创建本地账号');
     await tester.ensureVisible(submit);
     await tester.tap(submit);
     await tester.pump();
@@ -133,7 +147,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
 
     expect(auth.currentUser, '测试小岛');
-    expect(find.text('生活'), findsWidgets);
+    expect(findText('生活'), findsWidgets);
   });
 
   testWidgets('随手记可以切换四个模板', (tester) async {
@@ -152,8 +166,8 @@ void main() {
     await tester.pumpAndSettle();
 
     for (var i = 1; i < 4; i++) {
-      final label = '模板${['一', '二', '三', '四'][i]}';
-      await tester.tap(find.text(label));
+      final label = '模板${i + 1}';
+      await tester.tap(findText(label));
       await tester.pumpAndSettle();
       expect(store.noteBook.template, i, reason: '点击 $label 后应切换到模板 $i');
     }
@@ -178,14 +192,14 @@ void main() {
 
     await tester.tap(find.byType(HandFab));
     await tester.pumpAndSettle();
-    expect(find.text('新增宠物'), findsOneWidget);
+    expect(findText('新增宠物'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField).first, '小满');
-    await tester.tap(find.text('保存'));
+    await tester.tap(findText('保存'));
     await tester.pumpAndSettle();
 
     expect(store.pets.length, 2);
-    expect(find.text('小满'), findsOneWidget);
+    expect(findText('小满'), findsOneWidget);
     store.dispose();
   });
 
@@ -243,14 +257,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('成就墙'));
+    await tester.tap(findText('成就墙'));
     await tester.pumpAndSettle();
-    expect(find.text('荣誉展览墙'), findsOneWidget);
+    expect(findText('荣誉展览墙'), findsOneWidget);
 
-    await tester.tap(find.text('纪念日'));
+    await tester.tap(findText('纪念日'));
     await tester.pumpAndSettle();
-    expect(find.text('纪念日'), findsWidgets);
-    expect(find.text('来到这座城市'), findsOneWidget);
+    expect(findText('纪念日'), findsWidgets);
+    expect(findText('来到这座城市'), findsOneWidget);
 
     store.dispose();
   });
@@ -269,17 +283,17 @@ void main() {
 
     await tester.tap(find.byType(ResetButton));
     await tester.pumpAndSettle();
-    expect(find.text('运动健身 · 一键重置'), findsOneWidget);
+    expect(findText('运动健身 · 一键重置'), findsOneWidget);
 
-    await tester.tap(find.text('清空全部记录'));
+    await tester.tap(findText('清空全部记录'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('清空'));
+    await tester.tap(findText('清空'));
     await tester.pump(const Duration(seconds: 3));
     expect(store.workouts, isEmpty);
 
     await tester.tap(find.byType(ResetButton));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('恢复示例数据'));
+    await tester.tap(findText('恢复示例数据'));
     await tester.pump(const Duration(seconds: 3));
     expect(store.workouts, isNotEmpty);
     store.dispose();
@@ -305,12 +319,101 @@ void main() {
 
     await tester.tap(find.byType(PetAvatar).first);
     await tester.pumpAndSettle();
-    expect(find.text('换一个头像'), findsOneWidget);
+    expect(findText('换一个头像'), findsOneWidget);
 
     await tester.tap(find.byType(PetAvatar).at(9));
     await tester.pumpAndSettle();
     expect(store.avatarKind, 'dog');
     expect(store.avatarIndex, 0);
     store.dispose();
+  });
+
+  testWidgets('语言可以在四种语言之间切换', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final store = AppStore();
+    await store.load();
+
+    Future<void> pumpScreen() async {
+      await tester.pumpWidget(
+        ChangeNotifierProvider<AppStore>.value(
+          value: store,
+          child: MaterialApp(
+            theme: buildAppTheme(),
+            home: const WorkoutScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await LocaleStore.instance.setLanguage(AppLanguage.zh);
+    await pumpScreen();
+    expect(findText('运动健身'), findsOneWidget);
+
+    await LocaleStore.instance.setLanguage(AppLanguage.en);
+    await pumpScreen();
+    expect(findText('Workout'), findsOneWidget);
+
+    await LocaleStore.instance.setLanguage(AppLanguage.th);
+    await pumpScreen();
+    expect(findText('ออกกำลังกาย'), findsOneWidget);
+
+    await LocaleStore.instance.setLanguage(AppLanguage.fa);
+    await pumpScreen();
+    expect(findText('ورزش'), findsOneWidget);
+
+    await LocaleStore.instance.setLanguage(AppLanguage.zh);
+    store.dispose();
+  });
+
+  testWidgets('日期和带变量的句子也会本地化', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await LocaleStore.instance.setLanguage(AppLanguage.en);
+
+    expect(L10n.instance.t('2026 年 12 月 21 日'), '2026 / 12 / 21');
+    expect(
+      L10n.instance.t('第 2 个纪念日 · 还有 30 天'),
+      'Anniversary #2 · 30 days to go',
+    );
+    expect(L10n.instance.t('周Mon'), 'Mon');
+
+    await LocaleStore.instance.setLanguage(AppLanguage.zh);
+  });
+
+  testWidgets('切换语言后整个应用会刷新成新语言', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final auth = AuthStore();
+    await auth.load();
+    await auth.register(
+      username: '语言测试',
+      password: 'secret123',
+      confirm: 'secret123',
+    );
+    await tester.pumpWidget(LifeQuestApp(auth: auth));
+    await tester.pump(const Duration(seconds: 2));
+
+    await LocaleStore.instance.setLanguage(AppLanguage.en);
+    await tester.pump(const Duration(seconds: 1));
+    expect(findText('Life'), findsWidgets);
+
+    await tester.pump(const Duration(seconds: 5));
+    await LocaleStore.instance.setLanguage(AppLanguage.zh);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('波斯语会把界面切换成从右到左', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final auth = AuthStore();
+    await auth.load();
+    await LocaleStore.instance.setLanguage(AppLanguage.fa);
+    await tester.pumpWidget(LifeQuestApp(auth: auth));
+    await tester.pump(const Duration(milliseconds: 900));
+
+    final element = tester.element(find.byType(Text).first);
+    expect(Directionality.of(element), TextDirection.rtl);
+
+    await LocaleStore.instance.setLanguage(AppLanguage.zh);
   });
 }

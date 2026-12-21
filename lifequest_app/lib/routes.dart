@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import 'l10n/ui_text.dart';
 
 import 'data/models.dart';
 import 'screens/closet_screen.dart';

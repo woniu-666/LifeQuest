@@ -1,11 +1,15 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import 'data/app_store.dart';
 import 'data/auth_store.dart';
+import 'l10n/app_l10n.dart';
+import 'l10n/locale_store.dart';
+import 'l10n/ui_text.dart';
 import 'routes.dart';
 import 'screens/login_screen.dart';
 import 'screens/root_shell.dart';
@@ -36,6 +40,7 @@ Future<void> main() async {
 
   final auth = AuthStore();
   await auth.load();
+  await LocaleStore.instance.load();
   runApp(LifeQuestApp(auth: auth));
 }
 
@@ -57,14 +62,20 @@ class _LifeQuestAppState extends State<LifeQuestApp> {
   void initState() {
     super.initState();
     widget.auth.addListener(_handleAuth);
+    LocaleStore.instance.addListener(_handleLanguage);
     _handleAuth();
   }
 
   @override
   void dispose() {
     widget.auth.removeListener(_handleAuth);
+    LocaleStore.instance.removeListener(_handleLanguage);
     _store?.dispose();
     super.dispose();
+  }
+
+  void _handleLanguage() {
+    if (mounted) setState(() {});
   }
 
   void _handleAuth() {
@@ -110,6 +121,7 @@ class _LifeQuestAppState extends State<LifeQuestApp> {
   @override
   Widget build(BuildContext context) {
     final user = widget.auth.currentUser;
+    final language = LocaleStore.instance.language;
     return MultiProvider(
       providers: [
         ChangeNotifierProvider<AuthStore>.value(value: widget.auth),
@@ -117,9 +129,22 @@ class _LifeQuestAppState extends State<LifeQuestApp> {
           ChangeNotifierProvider<AppStore>.value(value: _store!),
       ],
       child: MaterialApp(
-        title: 'LifeQuest 人生副本',
+        key: ValueKey('lifequest-${language.code}'),
+        onGenerateTitle: (context) => L10n.instance.t('LifeQuest 人生副本'),
         debugShowCheckedModeBanner: false,
         theme: buildAppTheme(),
+        locale: Locale(language.code),
+        supportedLocales: const [
+          Locale('zh'),
+          Locale('en'),
+          Locale('th'),
+          Locale('fa'),
+        ],
+        localizationsDelegates: const [
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
         scaffoldMessengerKey: appMessengerKey,
         builder: (context, child) => MobileViewport(child: child!),
         onGenerateRoute: AppRoutes.onGenerateRoute,
