@@ -366,6 +366,29 @@ void main() {
     store.dispose();
   });
 
+  testWidgets('设置页提供四种语言可以选', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final store = AppStore();
+    await store.load();
+    final auth = AuthStore();
+    await auth.load();
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider<AppStore>.value(value: store),
+          ChangeNotifierProvider<AuthStore>.value(value: auth),
+        ],
+        child: MaterialApp(theme: buildAppTheme(), home: const SettingsPage()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    for (final label in ['中文', 'English', 'ไทย', 'فارسی']) {
+      expect(findText(label), findsOneWidget);
+    }
+    store.dispose();
+  });
+
   testWidgets('日期和带变量的句子也会本地化', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await LocaleStore.instance.setLanguage(AppLanguage.en);
