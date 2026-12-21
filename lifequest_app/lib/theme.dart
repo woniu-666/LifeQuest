@@ -34,18 +34,20 @@ const List<Color> accentPalette = [
 
 abstract final class AppText {
   static const h1 = TextStyle(
-    fontSize: 40,
-    fontWeight: FontWeight.w800,
+    fontFamily: 'HandTitle',
+    fontSize: 45,
+    fontWeight: FontWeight.w400,
     color: AppColors.ink,
-    height: 1.2,
-    letterSpacing: .2,
+    height: 1.22,
+    letterSpacing: .6,
   );
   static const h2 = TextStyle(
-    fontSize: 30,
-    fontWeight: FontWeight.w700,
+    fontFamily: 'HandTitle',
+    fontSize: 32,
+    fontWeight: FontWeight.w400,
     color: AppColors.ink,
-    height: 1.25,
-    letterSpacing: .2,
+    height: 1.3,
+    letterSpacing: .4,
   );
   static const h3 = TextStyle(
     fontSize: 24.5,

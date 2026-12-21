@@ -575,9 +575,10 @@ class _TopBar extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: .6,
+                  fontFamily: 'HandTitle',
+                  fontSize: 19,
+                  fontWeight: FontWeight.w400,
+                  letterSpacing: 1,
                   color: AppColors.ink,
                 ),
               ),

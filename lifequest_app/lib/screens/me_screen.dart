@@ -15,6 +15,7 @@ import '../routes.dart';
 import '../services/data_exporter.dart';
 import '../theme.dart';
 import '../utils.dart';
+import '../widgets/art_title.dart';
 import '../widgets/common.dart';
 
 class MeScreen extends StatelessWidget {
@@ -172,7 +173,7 @@ class _MeHeader extends StatelessWidget {
         const Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('我的', style: AppText.h1),
+            ArtTitle('我的', english: 'Me'),
             SizedBox(height: 6),
             Text('自己的副本，自己写', style: AppText.sub),
           ],

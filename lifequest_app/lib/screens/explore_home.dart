@@ -4,6 +4,7 @@ import '../l10n/ui_text.dart';
 
 import '../routes.dart';
 import '../theme.dart';
+import '../widgets/art_title.dart';
 import '../widgets/common.dart';
 
 class ExploreHome extends StatelessWidget {
@@ -112,7 +113,7 @@ class _ExploreHeader extends StatelessWidget {
         const Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('探索', style: AppText.h1),
+            ArtTitle('探索', english: 'Explore'),
             SizedBox(height: 6),
             Text('去发现生活里还没走过的小路', style: AppText.sub),
           ],

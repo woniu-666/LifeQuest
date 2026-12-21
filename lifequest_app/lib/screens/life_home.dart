@@ -4,6 +4,7 @@ import '../l10n/ui_text.dart';
 
 import '../routes.dart';
 import '../theme.dart';
+import '../widgets/art_title.dart';
 import '../widgets/common.dart';
 
 class LifeHome extends StatelessWidget {
@@ -208,7 +209,7 @@ class _HomeHeader extends StatelessWidget {
         const Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('生活', style: AppText.h1),
+            ArtTitle('生活', english: 'Life'),
             SizedBox(height: 6),
             Text('按自己喜欢的方式去生活', style: AppText.sub),
           ],

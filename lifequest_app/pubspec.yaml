@@ -70,6 +70,14 @@ flutter:
     - assets/illustrations/
     - assets/i18n/
 
+  fonts:
+    - family: HandTitle
+      fonts:
+        - asset: assets/fonts/HandTitle.ttf
+    - family: ScriptTitle
+      fonts:
+        - asset: assets/fonts/ScriptTitle.ttf
+
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
 
