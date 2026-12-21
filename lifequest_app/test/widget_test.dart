@@ -8,8 +8,11 @@ import 'package:lifequest/routes.dart';
 import 'package:lifequest/screens/pets_screens.dart';
 import 'package:lifequest/screens/quick_note_screen.dart';
 import 'package:lifequest/screens/life_nodes_screen.dart';
+import 'package:lifequest/screens/me_screen.dart';
+import 'package:lifequest/screens/workout_screen.dart';
 import 'package:lifequest/theme.dart';
 import 'package:lifequest/widgets/common.dart';
+import 'package:lifequest/widgets/reset_button.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -249,6 +252,65 @@ void main() {
     expect(find.text('纪念日'), findsWidgets);
     expect(find.text('来到这座城市'), findsOneWidget);
 
+    store.dispose();
+  });
+
+  testWidgets('运动健身可以一键清空并恢复示例数据', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final store = AppStore();
+    await store.load();
+    await tester.pumpWidget(
+      ChangeNotifierProvider<AppStore>.value(
+        value: store,
+        child: MaterialApp(theme: buildAppTheme(), home: const WorkoutScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byType(ResetButton));
+    await tester.pumpAndSettle();
+    expect(find.text('运动健身 · 一键重置'), findsOneWidget);
+
+    await tester.tap(find.text('清空全部记录'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('清空'));
+    await tester.pump(const Duration(seconds: 3));
+    expect(store.workouts, isEmpty);
+
+    await tester.tap(find.byType(ResetButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('恢复示例数据'));
+    await tester.pump(const Duration(seconds: 3));
+    expect(store.workouts, isNotEmpty);
+    store.dispose();
+  });
+
+  testWidgets('我的头像可以自主更换', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final store = AppStore();
+    await store.load();
+    final auth = AuthStore();
+    await auth.load();
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider<AppStore>.value(value: store),
+          ChangeNotifierProvider<AuthStore>.value(value: auth),
+        ],
+        child: MaterialApp(theme: buildAppTheme(), home: const MeScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(store.avatarKind, 'cat');
+
+    await tester.tap(find.byType(PetAvatar).first);
+    await tester.pumpAndSettle();
+    expect(find.text('换一个头像'), findsOneWidget);
+
+    await tester.tap(find.byType(PetAvatar).at(9));
+    await tester.pumpAndSettle();
+    expect(store.avatarKind, 'dog');
+    expect(store.avatarIndex, 0);
     store.dispose();
   });
 }

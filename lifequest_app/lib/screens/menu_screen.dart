@@ -8,6 +8,7 @@ import '../routes.dart';
 import '../theme.dart';
 import '../utils.dart';
 import '../widgets/common.dart';
+import '../widgets/reset_button.dart';
 import 'dish_editor.dart';
 
 class MenuScreen extends StatefulWidget {
@@ -53,6 +54,18 @@ class _MenuScreenState extends State<MenuScreen> {
     return PageScaffold(
       title: '我的菜单',
       bottomSafe: true,
+      actions: moduleTopActions(
+        context,
+        module: '我的菜单',
+        onClear: () {
+          AppScope.read(context).resetMenu();
+          showToast(context, '菜单已清空');
+        },
+        onRestore: () {
+          AppScope.read(context).resetMenu(sample: true);
+          showToast(context, '已恢复示例菜单');
+        },
+      ),
       child: Stack(
         children: [
           ListView(

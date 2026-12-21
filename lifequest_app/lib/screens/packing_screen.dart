@@ -6,6 +6,7 @@ import '../data/models.dart';
 import '../theme.dart';
 import '../utils.dart';
 import '../widgets/common.dart';
+import '../widgets/reset_button.dart';
 
 class PackingScreen extends StatefulWidget {
   const PackingScreen({super.key});
@@ -38,6 +39,18 @@ class _PackingScreenState extends State<PackingScreen> {
     return PageScaffold(
       title: '行李清单',
       bottomSafe: true,
+      actions: moduleTopActions(
+        context,
+        module: '行李清单',
+        onClear: () {
+          AppScope.read(context).resetPacking();
+          showToast(context, '行李清单已清空');
+        },
+        onRestore: () {
+          AppScope.read(context).resetPacking(sample: true);
+          showToast(context, '已恢复示例行李清单');
+        },
+      ),
       floatingActionButton: HandFab(onTap: () => _showAddOptions(context)),
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 2, 20, 100),
@@ -137,7 +150,7 @@ class _PackingScreenState extends State<PackingScreen> {
       confirmLabel: '重新开始',
     );
     if (!confirmed || !context.mounted) return;
-    store.resetPacking();
+    store.uncheckPacking();
     showToast(context, '好啦，从头慢慢收拾');
   }
 

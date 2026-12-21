@@ -9,6 +9,7 @@ import '../data/models.dart';
 import '../theme.dart';
 import '../utils.dart';
 import '../widgets/common.dart';
+import '../widgets/reset_button.dart';
 
 /// 中国范围，用于「回到中国」。
 final LatLngBounds _chinaBounds = LatLngBounds(
@@ -40,6 +41,18 @@ class FootprintsScreen extends StatelessWidget {
     return PageScaffold(
       title: '我的足迹',
       bottomSafe: true,
+      actions: moduleTopActions(
+        context,
+        module: '我的足迹',
+        onClear: () {
+          AppScope.read(context).resetFootprints();
+          showToast(context, '足迹已清零，城市都熄灭了');
+        },
+        onRestore: () {
+          AppScope.read(context).resetFootprints(sample: true);
+          showToast(context, '已恢复示例足迹');
+        },
+      ),
       floatingActionButton: HandFab(
         onTap: () =>
             showAppSheet(context, _AddMemorySheet(cities: store.cities)),

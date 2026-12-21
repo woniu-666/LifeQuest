@@ -7,6 +7,7 @@ import '../data/models.dart';
 import '../theme.dart';
 import '../utils.dart';
 import '../widgets/common.dart';
+import '../widgets/reset_button.dart';
 import 'achievement_wall.dart';
 import 'anniversary_list.dart';
 
@@ -49,6 +50,18 @@ class _LifeNodesScreenState extends State<LifeNodesScreen> {
     return PageScaffold(
       title: '人生节点',
       bottomSafe: true,
+      actions: moduleTopActions(
+        context,
+        module: '人生节点',
+        onClear: () {
+          AppScope.read(context).resetLifeNodes();
+          showToast(context, '节点、成就和纪念日已清空');
+        },
+        onRestore: () {
+          AppScope.read(context).resetLifeNodes(sample: true);
+          showToast(context, '已恢复示例节点、成就和纪念日');
+        },
+      ),
       child: Column(
         children: [
           Padding(

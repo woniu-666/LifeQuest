@@ -39,6 +39,7 @@ class MeScreen extends StatelessWidget {
                       store: store,
                       username: auth.currentUser ?? '',
                       onEdit: () => _editName(context, store),
+                      onAvatar: () => showAvatarPicker(context, store),
                     ),
                     const SizedBox(height: 14),
                     Container(
@@ -189,11 +190,13 @@ class _ProfileCard extends StatelessWidget {
     required this.store,
     required this.username,
     required this.onEdit,
+    required this.onAvatar,
   });
 
   final AppStore store;
   final String username;
   final VoidCallback onEdit;
+  final VoidCallback onAvatar;
 
   @override
   Widget build(BuildContext context) {
@@ -206,15 +209,48 @@ class _ProfileCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Container(
-            width: 64,
-            height: 64,
-            decoration: const BoxDecoration(
-              color: AppColors.lavenderSoft,
-              shape: BoxShape.circle,
-            ),
-            child: const Center(
-              child: PetAvatar(kind: 'cat', index: 0, size: 54),
+          Pressable(
+            onTap: onAvatar,
+            scale: .94,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Container(
+                  width: 64,
+                  height: 64,
+                  decoration: const BoxDecoration(
+                    color: AppColors.lavenderSoft,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Center(
+                    child: PetAvatar(
+                      kind: store.avatarKind,
+                      index: store.avatarIndex,
+                      size: 54,
+                    ),
+                  ),
+                ),
+                Positioned(
+                  right: -2,
+                  bottom: -2,
+                  child: Container(
+                    width: 22,
+                    height: 22,
+                    decoration: BoxDecoration(
+                      color: AppColors.paper,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: AppColors.line2),
+                    ),
+                    child: const Center(
+                      child: HandIcon(
+                        'pencil',
+                        size: 11,
+                        color: AppColors.ink2,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(width: 14),
@@ -312,15 +348,48 @@ class ProfileInfoPage extends StatelessWidget {
             padding: const EdgeInsets.all(18),
             child: Column(
               children: [
-                Container(
-                  width: 82,
-                  height: 82,
-                  decoration: const BoxDecoration(
-                    color: AppColors.lavenderSoft,
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Center(
-                    child: PetAvatar(kind: 'cat', index: 0, size: 70),
+                Pressable(
+                  onTap: () => showAvatarPicker(context, store),
+                  scale: .95,
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      Container(
+                        width: 82,
+                        height: 82,
+                        decoration: const BoxDecoration(
+                          color: AppColors.lavenderSoft,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Center(
+                          child: PetAvatar(
+                            kind: store.avatarKind,
+                            index: store.avatarIndex,
+                            size: 70,
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        right: 0,
+                        bottom: 0,
+                        child: Container(
+                          width: 25,
+                          height: 25,
+                          decoration: BoxDecoration(
+                            color: AppColors.paper,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: AppColors.line2),
+                          ),
+                          child: const Center(
+                            child: HandIcon(
+                              'pencil',
+                              size: 12,
+                              color: AppColors.ink2,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -365,12 +434,67 @@ class ProfileInfoPage extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           const Text(
-            '头像和更多资料可以以后慢慢补，不着急。',
+            '点头像就能换一个，内置 16 个手绘头像。',
             textAlign: TextAlign.center,
             style: AppText.tiny,
           ),
         ],
       ),
+    );
+  }
+}
+
+/// 头像选择：内置猫狗各 8 个，点一下立即保存。
+Future<void> showAvatarPicker(BuildContext context, AppStore store) async {
+  await showAppSheet(
+    context,
+    SheetShell(
+      title: '换一个头像',
+      subtitle: '挑一只今天最像你的小动物。',
+      scrollable: true,
+      child: _AvatarPicker(store: store),
+    ),
+  );
+}
+
+class _AvatarPicker extends StatelessWidget {
+  const _AvatarPicker({required this.store});
+
+  final AppStore store;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Wrap(
+          spacing: 12,
+          runSpacing: 12,
+          alignment: WrapAlignment.center,
+          children: [
+            for (final kind in const ['cat', 'dog'])
+              for (var i = 0; i < 8; i++)
+                Pressable(
+                  onTap: () {
+                    AppScope.read(context).setAvatar(kind, i);
+                    Navigator.of(context).pop();
+                  },
+                  scale: .9,
+                  child: PetAvatar(
+                    kind: kind,
+                    index: i,
+                    size: 58,
+                    ring: store.avatarKind == kind && store.avatarIndex == i,
+                  ),
+                ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        const Text(
+          '选好之后会一直保留，下次打开还是这一只。',
+          textAlign: TextAlign.center,
+          style: AppText.tiny,
+        ),
+      ],
     );
   }
 }

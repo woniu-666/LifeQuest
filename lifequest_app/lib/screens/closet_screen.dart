@@ -8,6 +8,7 @@ import '../data/models.dart';
 import '../theme.dart';
 import '../utils.dart';
 import '../widgets/common.dart';
+import '../widgets/reset_button.dart';
 
 const List<String> _closetCategories = [
   '全部',
@@ -51,6 +52,18 @@ class _ClosetScreenState extends State<ClosetScreen> {
     return PageScaffold(
       title: '衣物尺寸',
       bottomSafe: true,
+      actions: moduleTopActions(
+        context,
+        module: '衣物尺寸',
+        onClear: () {
+          AppScope.read(context).resetCloset();
+          showToast(context, '衣物和尺寸记录已清空');
+        },
+        onRestore: () {
+          AppScope.read(context).resetCloset(sample: true);
+          showToast(context, '已恢复示例衣物和尺寸');
+        },
+      ),
       child: Stack(
         children: [
           ListView(

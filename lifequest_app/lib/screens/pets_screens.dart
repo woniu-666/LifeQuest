@@ -8,6 +8,7 @@ import '../routes.dart';
 import '../theme.dart';
 import '../utils.dart';
 import '../widgets/common.dart';
+import '../widgets/reset_button.dart';
 
 class PetsScreen extends StatelessWidget {
   const PetsScreen({super.key});
@@ -18,6 +19,18 @@ class PetsScreen extends StatelessWidget {
     return PageScaffold(
       title: '宠物',
       bottomSafe: true,
+      actions: moduleTopActions(
+        context,
+        module: '宠物',
+        onClear: () {
+          AppScope.read(context).resetPets();
+          showToast(context, '宠物档案已清空');
+        },
+        onRestore: () {
+          AppScope.read(context).resetPets(sample: true);
+          showToast(context, '已恢复示例宠物');
+        },
+      ),
       floatingActionButton: HandFab(
         onTap: () => Navigator.of(context).pushNamed(AppRoutes.petForm),
       ),

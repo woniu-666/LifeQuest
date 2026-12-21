@@ -37,6 +37,8 @@ class AppStore extends ChangeNotifier {
 
   String userName = '小屿';
   String uid = '100298';
+  String avatarKind = 'cat';
+  int avatarIndex = 0;
   bool notificationsEnabled = false;
   bool dailyReminder = false;
 
@@ -171,6 +173,8 @@ class AppStore extends ChangeNotifier {
     noteBook = seedNote();
     userName = nameHint ?? '小屿';
     uid = _uidFor(nameHint);
+    avatarKind = 'cat';
+    avatarIndex = 0;
     notificationsEnabled = false;
     dailyReminder = true;
   }
@@ -303,6 +307,8 @@ class AppStore extends ChangeNotifier {
         : seedNote();
     userName = map['userName'] as String? ?? '小屿';
     uid = map['uid'] as String? ?? '100298';
+    avatarKind = map['avatarKind'] as String? ?? 'cat';
+    avatarIndex = map['avatarIndex'] as int? ?? 0;
     notificationsEnabled = map['notificationsEnabled'] as bool? ?? false;
     dailyReminder = map['dailyReminder'] as bool? ?? true;
 
@@ -353,6 +359,8 @@ class AppStore extends ChangeNotifier {
     'noteBook': noteBook.toJson(),
     'userName': userName,
     'uid': uid,
+    'avatarKind': avatarKind,
+    'avatarIndex': avatarIndex,
     'notificationsEnabled': notificationsEnabled,
     'dailyReminder': dailyReminder,
   };
@@ -434,7 +442,7 @@ class AppStore extends ChangeNotifier {
     _changed();
   }
 
-  void resetPacking() {
+  void uncheckPacking() {
     for (final group in packing) {
       for (final item in group.items) {
         item.done = false;
@@ -664,6 +672,88 @@ class AppStore extends ChangeNotifier {
   void setUserName(String name) {
     if (name.trim().isEmpty) return;
     userName = name.trim();
+    _changed();
+  }
+
+  void setAvatar(String kind, int index) {
+    avatarKind = kind;
+    avatarIndex = index;
+    _changed();
+  }
+
+  // ---------- 一键重置 ----------
+  void resetMenu({bool sample = false}) {
+    dishes.clear();
+    if (sample) dishes.addAll(seedDishes());
+    _changed();
+  }
+
+  void resetPacking({bool sample = false}) {
+    packing.clear();
+    if (sample) packing.addAll(seedPacking());
+    _changed();
+  }
+
+  void resetWorkouts({bool sample = false}) {
+    workouts.clear();
+    if (sample) workouts.addAll(seedWorkouts());
+    _changed();
+  }
+
+  void resetLedger({bool sample = false}) {
+    ledger.clear();
+    if (sample) ledger.addAll(seedLedger());
+    _changed();
+  }
+
+  void resetCloset({bool sample = false}) {
+    clothing.clear();
+    measures.clear();
+    if (sample) {
+      clothing.addAll(seedClothing());
+      measures.addAll(seedMeasures());
+    }
+    _changed();
+  }
+
+  void resetPets({bool sample = false}) {
+    pets.clear();
+    if (sample) pets.add(seedPet());
+    _changed();
+  }
+
+  void resetMovies({bool sample = false}) {
+    movies.clear();
+    if (sample) movies.addAll(seedMovies());
+    _changed();
+  }
+
+  void resetFootprints({bool sample = false}) {
+    cities.clear();
+    for (final city in seedCities()) {
+      cities.add(
+        FootprintCity(
+          name: city.name,
+          lat: city.lat,
+          lng: city.lng,
+          visited: sample ? city.visited : false,
+        ),
+      );
+    }
+    memories.clear();
+    if (sample) memories.addAll(seedMemories());
+    _changed();
+  }
+
+  void resetLifeNodes({bool sample = false}) {
+    events.clear();
+    achievements.clear();
+    anniversaries.clear();
+    if (sample) {
+      events.addAll(seedEvents());
+      achievements.addAll(seedAchievements());
+      anniversaries.addAll(seedAnniversaries());
+    }
     _changed();
   }
 

@@ -6,6 +6,7 @@ import '../data/models.dart';
 import '../theme.dart';
 import '../utils.dart';
 import '../widgets/common.dart';
+import '../widgets/reset_button.dart';
 
 class _WorkoutType {
   const _WorkoutType(this.name, this.icon, this.color);
@@ -45,6 +46,18 @@ class WorkoutScreen extends StatelessWidget {
     return PageScaffold(
       title: '运动健身',
       bottomSafe: true,
+      actions: moduleTopActions(
+        context,
+        module: '运动健身',
+        onClear: () {
+          AppScope.read(context).resetWorkouts();
+          showToast(context, '运动记录已清空');
+        },
+        onRestore: () {
+          AppScope.read(context).resetWorkouts(sample: true);
+          showToast(context, '已恢复示例运动数据');
+        },
+      ),
       child: Stack(
         children: [
           ListView(

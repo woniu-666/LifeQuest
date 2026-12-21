@@ -6,6 +6,7 @@ import '../data/models.dart';
 import '../theme.dart';
 import '../utils.dart';
 import '../widgets/common.dart';
+import '../widgets/reset_button.dart';
 
 class _Category {
   const _Category(this.name, this.icon, this.color);
@@ -82,6 +83,18 @@ class _LedgerScreenState extends State<LedgerScreen> {
     return PageScaffold(
       title: '记账',
       bottomSafe: true,
+      actions: moduleTopActions(
+        context,
+        module: '记账',
+        onClear: () {
+          AppScope.read(context).resetLedger();
+          showToast(context, '账目已清空');
+        },
+        onRestore: () {
+          AppScope.read(context).resetLedger(sample: true);
+          showToast(context, '已恢复示例账目');
+        },
+      ),
       child: Stack(
         children: [
           ListView(

@@ -5,6 +5,7 @@ import '../data/models.dart';
 import '../theme.dart';
 import '../utils.dart';
 import '../widgets/common.dart';
+import '../widgets/reset_button.dart';
 
 const List<String> _statuses = ['全部', '想看', '在看', '看过'];
 
@@ -97,6 +98,18 @@ class _MoviesScreenState extends State<MoviesScreen> {
     return PageScaffold(
       title: '影视清单',
       bottomSafe: true,
+      actions: moduleTopActions(
+        context,
+        module: '影视清单',
+        onClear: () {
+          AppScope.read(context).resetMovies();
+          showToast(context, '影视清单已清空');
+        },
+        onRestore: () {
+          AppScope.read(context).resetMovies(sample: true);
+          showToast(context, '已恢复示例片单');
+        },
+      ),
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 2, 20, 26),
         children: [
