@@ -105,7 +105,10 @@ abstract final class AppText {
   );
 }
 
-ThemeData buildAppTheme() {
+ThemeData buildAppTheme({
+  String? fontFamily,
+  List<String>? fontFamilyFallback,
+}) {
   const scheme = ColorScheme.light(
     primary: AppColors.ink,
     onPrimary: AppColors.paper,
@@ -118,6 +121,8 @@ ThemeData buildAppTheme() {
   );
 
   return ThemeData(
+    fontFamily: fontFamily,
+    fontFamilyFallback: fontFamilyFallback,
     useMaterial3: true,
     colorScheme: scheme,
     scaffoldBackgroundColor: AppColors.paper,

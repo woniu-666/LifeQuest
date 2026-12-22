@@ -19,3 +19,8 @@ lifequest_app/.flutter-plugins-dependencies
 **/.symlinks/
 lifequest_app/ios/Flutter/Generated.xcconfig
 lifequest_app/ios/Flutter/flutter_export_environment.sh
+
+# 本地构建产物与大文件
+release/
+报告/
+test/screenshots/

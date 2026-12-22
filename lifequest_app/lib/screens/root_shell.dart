@@ -129,6 +129,7 @@ class _TabButton extends StatelessWidget {
           AnimatedDefaultTextStyle(
             duration: const Duration(milliseconds: 220),
             style: TextStyle(
+              fontFamily: Theme.of(context).textTheme.bodyMedium?.fontFamily,
               fontSize: 11,
               letterSpacing: .8,
               height: 1.2,

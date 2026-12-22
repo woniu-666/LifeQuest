@@ -373,6 +373,9 @@ class _ModeSwitch extends StatelessWidget {
                     child: AnimatedDefaultTextStyle(
                       duration: const Duration(milliseconds: 240),
                       style: TextStyle(
+                        fontFamily: Theme.of(
+                          context,
+                        ).textTheme.bodyMedium?.fontFamily,
                         fontSize: 11.5,
                         fontWeight: (i == 1) == register
                             ? FontWeight.w600
