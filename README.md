@@ -4,7 +4,7 @@
 
 - 仓库地址：<https://github.com/woniu-666/LifeQuest>
 - 安卓安装包：[LifeQuest-v1.3.0.apk](https://github.com/woniu-666/LifeQuest/releases/download/v1.3.0/LifeQuest-v1.3.0.apk)
-- 网页版：<https://woniu-666.github.io/LifeQuest/>
+- 网页版：<https://woniu-666.github.io/LifeQuest/>（首次使用需在仓库 Settings → Pages 中选择 GitHub Actions）
 
 「人生副本」把日常生活拆成几件可以随手做的小事：今天吃什么、动了多久、花了多少、宠物该驱虫了吗、今年点亮了哪些城市、有什么值得挂上成就墙。所有记录默认只保存在手机本地，每个本地账号各有一份，不上传服务器。
 
@@ -204,7 +204,7 @@
 | 地图 | flutter_map + Esri 瓦片 | 城市点亮与回忆 |
 | 图形 | flutter_svg | 全部图标与插画为手绘 SVG |
 | 网络 | http | 每日一句，失败回退缓存 / 内置句子 |
-| 构建 | GitHub Actions | Web 自动部署 Pages；打 tag 自动构建 APK 并发布 Release |
+| 构建 | GitHub Actions | Web 构建并部署 Pages（需开启 Pages）；打 tag 自动构建 APK 并发布 Release |
 
 ### 项目结构
 
